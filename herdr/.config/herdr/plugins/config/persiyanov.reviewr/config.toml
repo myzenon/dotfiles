@@ -1,0 +1,8 @@
+# theme = "tokyo-night"
+default_scope = "uncommitted"
+# navigator_position = "right"
+# toggle_placement = "overlay"
+# toggle_direction = "down"
+# auto_open = false
+# editor = "nvim +{line} {file}"
+base_branches = ["origin/release/independent_logo_ai_system"]

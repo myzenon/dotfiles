@@ -1,0 +1,9 @@
+# herdr plugins to install on every machine (always latest).
+# Format: owner/repo[/subdir]   — install/update with ./install-plugins.sh
+lmilojevicc/herdr-splits.nvim
+andrewchng/herdr-sessionizer
+persiyanov/herdr-reviewr
+Hanyang-Li/herdr-espresso
+abrose/herdr-numbered-workspaces
+ChmaraX/herdr-nvim
+makyinmars/herdr-context.nvim
