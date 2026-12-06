@@ -5,6 +5,7 @@ return {
       list = {
         selection = { preselect = true, auto_insert = true },
       },
+      ghost_text = { enabled = true },
       menu = {
         draw = {
           columns = {
@@ -31,9 +32,6 @@ return {
           },
         },
       },
-    },
-    appearance = {
-      use_nvim_cmp_as_default = true,
     },
     keymap = {
       preset = "enter",

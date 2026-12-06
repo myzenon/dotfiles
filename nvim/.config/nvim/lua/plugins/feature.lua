@@ -1,8 +1,4 @@
 return {
-  {
-    "kamykn/spelunker.vim",
-    lazy = false,
-  },
   -- {
   --   "zbirenbaum/copilot.lua",
   --   cmd = "Copilot",
@@ -22,26 +18,10 @@ return {
   --     },
   --   },
   -- },
-  -- Create annotations with one keybind, and jump your cursor in the inserted annotation
-  {
-    "danymat/neogen",
-    keys = {
-      {
-        "<leader>cc",
-        function()
-          require("neogen").generate({})
-        end,
-        desc = "Neogen Comment",
-      },
-    },
-    opts = { snippet_engine = "luasnip" },
-  },
   {
     "monaqa/dial.nvim",
     -- stylua: ignore
     keys = {
-      { "+", function() return require("dial.map").inc_normal() end, expr = true, desc = "Increment" },
-      { "-", function() return require("dial.map").dec_normal() end, expr = true, desc = "Decrement" },
       { "<C-a>", function() return require("dial.map").inc_normal() end, expr = true, desc = "Increment" },
       { "<C-x>", function() return require("dial.map").dec_normal() end, expr = true, desc = "Decrement" },
     },
@@ -60,21 +40,18 @@ return {
     end,
   },
   {
-    "simrat39/symbols-outline.nvim",
+    "hedyhli/outline.nvim",
     keys = {
       {
         "+=",
-        "<cmd>SymbolsOutline<cr>",
+        "<cmd>Outline<cr>",
         desc = "Symbols Outline",
       },
     },
-    cmd = "SymbolsOutline",
+    cmd = { "Outline", "OutlineOpen" },
     opts = {
-      position = "right",
+      outline_window = { position = "right" },
     },
-  },
-  {
-    "gioele/vim-autoswap",
   },
   {
     "ThePrimeagen/harpoon",
@@ -129,32 +106,56 @@ return {
   --     })
   --   end,
   -- },
-  { "michaeljsmith/vim-indent-object" },
-  {
-    "aurum77/live-server.nvim",
-    run = function()
-      require("live_server.util").install()
-    end,
-    cmd = { "LiveServer", "LiveServerStart", "LiveServerStop" },
-  },
+  { "michaeljsmith/vim-indent-object", enabled = false }, -- trying snacks scope ii/ai instead
   {
     "johmsalas/text-case.nvim",
-    dependencies = { "nvim-telescope/telescope.nvim" },
     config = function()
       require("textcase").setup({})
-      require("telescope").load_extension("textcase")
     end,
     keys = {
       "ga",
-      { "ga.", "<cmd>TextCaseOpenTelescope<CR>", mode = { "n", "x" }, desc = "Telescope" },
+      {
+        "ga.",
+        function()
+          local visual = vim.fn.mode():match("[vV\22]") ~= nil
+          if visual then
+            vim.cmd("normal! \27")
+          end
+          local api = require("textcase").api
+          local plugin = require("textcase.plugin.plugin")
+          local names, lookup = {}, {}
+          for _, m in ipairs({
+            api.to_upper_case, api.to_lower_case, api.to_snake_case, api.to_dash_case,
+            api.to_title_dash_case, api.to_constant_case, api.to_dot_case, api.to_comma_case,
+            api.to_phrase_case, api.to_camel_case, api.to_pascal_case, api.to_title_case, api.to_path_case,
+          }) do
+            lookup[m.desc] = m.method_name
+            table.insert(names, m.desc)
+          end
+          require("fzf-lua").fzf_exec(names, {
+            prompt = "Text case> ",
+            winopts = { height = 0.4, width = 0.3 },
+            actions = {
+              ["default"] = function(sel)
+                local name = sel and lookup[sel[1]]
+                if not name then
+                  return
+                end
+                if visual then
+                  vim.cmd("normal! gv")
+                  plugin.visual(name)
+                else
+                  plugin.current_word(name)
+                end
+              end,
+            },
+          })
+        end,
+        mode = { "n", "x" },
+        desc = "Text case (fzf)",
+      },
     },
-    cmd = {
-      "Subs",
-      "TextCaseOpenTelescope",
-      "TextCaseOpenTelescopeQuickChange",
-      "TextCaseOpenTelescopeLSPChange",
-      "TextCaseStartReplacingCommand",
-    },
+    cmd = { "Subs", "TextCaseStartReplacingCommand" },
     lazy = false,
   },
   {
@@ -226,7 +227,7 @@ return {
   --
   {
     "uga-rosa/translate.nvim",
-    config = {
+    opts = {
       default = {
         output = "replace",
       },
@@ -234,6 +235,7 @@ return {
   },
   {
     "kiyoon/treesitter-indent-object.nvim",
+    enabled = false, -- its keys would hide snacks scope ii/ai
     keys = {
       {
         "ai",
@@ -268,20 +270,5 @@ return {
         desc = "Select context-aware indent (inner, entire range) in line-wise visual mode",
       },
     },
-  },
-  {
-    "lukas-reineke/indent-blankline.nvim",
-    main = "ibl",
-    ---@module "ibl"
-    ---@type ibl.config
-    opts = {},
-  },
-  {
-    "tehdb/nvim-faker",
-    config = function()
-      require("nvim-faker").setup({
-        use_global_package = true, -- use gloabl npm package otherwise npx (default: false)
-      })
-    end,
   },
 }

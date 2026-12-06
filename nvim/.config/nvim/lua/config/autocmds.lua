@@ -1,18 +1,15 @@
 -- Autocmds are automatically loaded on the VeryLazy event
 -- Default autocmds that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/autocmds.lua
 -- Add any additional autocmds here
--- Turn off paste mode when leaving insert
-vim.api.nvim_create_autocmd("InsertLeave", {
-  pattern = "*",
-  command = "set nopaste",
-})
 
--- Disable the concealing in some file formats
--- The default conceallevel is 3 in LazyVim
+-- Plain markdown while editing (rendered view is the markview split, which sets its own conceal).
+-- JSON conceal is already off in LazyVim.
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "json", "jsonc", "markdown" },
-  callback = function()
-    vim.opt.conceallevel = 0
+  pattern = "markdown",
+  callback = function(ev)
+    if vim.bo[ev.buf].buftype == "" then
+      vim.opt_local.conceallevel = 0
+    end
   end,
 })
 
@@ -26,11 +23,3 @@ vim.api.nvim_create_autocmd("FileType", {
 --   pattern = "*",
 --   command = "lua vim.lsp.inlay_hint.enable(true)",
 -- })
---
--- Temp for postcss
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "css" },
-  callback = function()
-    vim.cmd("set filetype=scss")
-  end,
-})

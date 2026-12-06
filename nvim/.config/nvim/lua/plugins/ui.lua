@@ -77,31 +77,6 @@ return {
       }
     end,
   },
-  {
-    "nvim-lualine/lualine.nvim",
-    opts = function(_, opts)
-      opts.options.theme = "onedark"
-      opts.sections.lualine_z = {}
-      table.insert(opts.sections.lualine_z, {
-        function()
-          local result = vim.fn["VMInfos"]()
-          -- local current = result.current
-          -- local total = result.total
-          local ratio = result.ratio
-          local patterns = result.patterns
-          -- local status = result.status
-          return "%#St_InsertMode# "
-            .. " MULTI "
-            .. "%#St_lspWarning#  "
-            .. patterns[1]
-            .. " "
-            .. "%#StText#"
-            .. " "
-            .. ratio
-        end,
-      })
-    end,
-  },
   -- filename
   {
     "b0o/incline.nvim",
@@ -128,32 +103,6 @@ return {
           return { { icon, guifg = color }, { " " }, { filename } }
         end,
       })
-    end,
-  },
-  {
-    "folke/zen-mode.nvim",
-    cmd = "ZenMode",
-    opts = {
-      plugins = {
-        gitsigns = true,
-        tmux = true,
-        kitty = { enabled = false, font = "+2" },
-      },
-    },
-    keys = { { "<leader>zz", "<cmd>ZenMode<cr>", desc = "Zen Mode" } },
-  },
-  {
-    "tamton-aquib/duck.nvim",
-    config = function()
-      vim.keymap.set("n", "<leader>dd", function()
-        require("duck").hatch("😱", 1)
-      end, {})
-      vim.keymap.set("n", "<leader>dk", function()
-        require("duck").cook()
-      end, {})
-      vim.keymap.set("n", "<leader>da", function()
-        require("duck").cook_all()
-      end, {})
     end,
   },
   { "rktjmp/lush.nvim" },

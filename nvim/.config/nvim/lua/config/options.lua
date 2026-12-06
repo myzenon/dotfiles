@@ -6,8 +6,6 @@
 vim.g.mapleader = "\\"
 vim.g.maplocalleader = "\\"
 
-vim.scriptencoding = "utf-8"
-
 local opt = vim.opt
 
 -- Remove weird space
@@ -19,7 +17,6 @@ opt.listchars = {
 
 opt.clipboard = ""
 
-opt.encoding = "utf-8"
 opt.fileencoding = "utf-8"
 
 opt.cmdheight = 1
@@ -29,7 +26,6 @@ opt.backupskip = { "/tmp/*", "/private/tmp/*" }
 opt.inccommand = "split"
 opt.smarttab = true
 opt.breakindent = true
-opt.backspace = { "start", "eol", "indent" }
 opt.path:append({ "**" }) -- Finding files - Search down into subfolders
 opt.wildignore:append({ "*/node_modules/*" })
 
@@ -46,29 +42,19 @@ opt.scrolloff = 10 -- Start scrolling when the cursor is 10 lines away from the 
 opt.cursorline = true -- Highlight the current line
 opt.autoread = true -- Automatically reload the file when it is changed from an outside program
 opt.wrap = false -- No Wrap lines
-opt.termguicolors = true -- Set correct color
 opt.backup = false -- Disable backup
 
 opt.winblend = 0
 opt.wildoptions = "pum"
 opt.pumblend = 5
 
--- Change targets.vim key
-vim.g.targets_aiAI = "oiOI"
-
 -- Lazy redraw
 -- vim.cmd([[ set lazyredraw ]])
-
--- TTY Fast
-vim.cmd([[ set ttyfast ]])
 
 -- Disable ESLint auto format
 vim.g.lazyvim_eslint_auto_format = false
 
 if vim.fn.has("wsl") == 1 then
-  vim.opt.termguicolors = true
-  vim.g["system_copy#copy_command"] = 'perl -pe "chomp if eof" | clip.exe'
-  vim.g["system_copy#paste_command"] = 'powershell.exe -noprofile -command Get-Clipboard | tr -d "\\r"'
   vim.g.clipboard = {
     name = "WslClipboard",
     copy = {

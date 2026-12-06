@@ -5,7 +5,6 @@ return {
       inlay_hints = { enabled = false },
       ---@type lspconfig.options
       servers = {
-        intelephense = {},
         cssls = {
           settings = {
             css = {
@@ -20,45 +19,6 @@ return {
         --     return require("lspconfig.util").root_pattern(".git")(...)
         --   end,
         -- },
-        tsserver = {
-          root_dir = function(...)
-            return require("lspconfig.util").root_pattern(".git")(...)
-          end,
-          single_file_support = false,
-          -- init_options = {
-          --   plugins = {
-          --     {
-          --       name = "@vue/typescript-plugin",
-          --       location = vue_language_server_path,
-          --       languages = { "vue" },
-          --     },
-          --   },
-          -- },
-          settings = {
-            typescript = {
-              inlayHints = {
-                includeInlayParameterNameHints = "all", -- 'none' | 'literals' | 'all';
-                includeInlayParameterNameHintsWhenArgumentMatchesName = true,
-                includeInlayFunctionParameterTypeHints = true,
-                includeInlayVariableTypeHints = true,
-                includeInlayPropertyDeclarationTypeHints = true,
-                includeInlayFunctionLikeReturnTypeHints = true,
-                includeInlayEnumMemberValueHints = true,
-              },
-            },
-            javascript = {
-              inlayHints = {
-                includeInlayParameterNameHints = "all", -- 'none' | 'literals' | 'all';
-                includeInlayParameterNameHintsWhenArgumentMatchesName = true,
-                includeInlayFunctionParameterTypeHints = true,
-                includeInlayVariableTypeHints = true,
-                includeInlayPropertyDeclarationTypeHints = true,
-                includeInlayFunctionLikeReturnTypeHints = true,
-                includeInlayEnumMemberValueHints = true,
-              },
-            },
-          },
-        },
         html = {},
         yamlls = {
           settings = {
@@ -69,7 +29,6 @@ return {
         },
         lua_ls = {
           -- enabled = false,
-          single_file_support = true,
           settings = {
             Lua = {
               workspace = {
@@ -133,32 +92,7 @@ return {
           },
         },
         eslint = { enabled = true },
-        graphql = { enabled = false },
-        vtsls = { enabled = false },
       },
-      -- setup = {
-      --   tsserver = function(_, opts)
-      --     local mason_registry = require("mason-registry")
-      --     local vue_language_server_path = mason_registry.get_package("vue-language-server"):get_install_path()
-      --       .. "/node_modules/@vue/language-server"
-      --
-      --     require("lspconfig").tsserver.setup({
-      --       server = opts,
-      --
-      --       init_options = {
-      --         plugins = {
-      --           {
-      --             name = "@vue/typescript-plugin",
-      --             location = vue_language_server_path,
-      --             languages = { "vue" },
-      --           },
-      --         },
-      --       },
-      --       filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" },
-      --     })
-      --     return true
-      --   end,
-      -- },
     },
   },
 }

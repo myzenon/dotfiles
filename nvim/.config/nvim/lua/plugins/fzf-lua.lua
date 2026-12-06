@@ -13,6 +13,11 @@ return {
     },
   },
   keys = {
+    -- <leader>sh/sj/sk/sl are window-move keys (config/keymaps.lua)
+    { "<leader>sh", false },
+    { "<leader>sj", false },
+    { "<leader>sk", false },
+    { "<leader>sl", false },
     -- { "<c-j>", "<c-j>", ft = "fzf", mode = "t", nowait = true },
     -- { "<c-k>", "<c-k>", ft = "fzf", mode = "t", nowait = true },
     -- {

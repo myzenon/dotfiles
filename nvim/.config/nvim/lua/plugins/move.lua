@@ -5,30 +5,20 @@ return {
     event = "VeryLazy",
     config = true,
   },
-  { "christoomey/vim-system-copy", lazy = false },
   {
-    "prurigro/ReplaceWithRegister",
-    branch = "1.42-update",
-    lazy = false,
-    keys = {
-      { "pr", "<Plug>ReplaceWithRegisterOperator", desc = "ReplaceWithRegisterOperator" },
-      { "prr", "<Plug>ReplaceWithRegisterLine", desc = "ReplaceWithRegisterLine" },
-      { "pr", "<Plug>ReplaceWithRegisterVisual", mode = { "x" }, desc = "ReplaceWithRegisterVisual" },
+    "nvim-mini/mini.operators", -- replaces ReplaceWithRegister: pr{motion}, prr, visual pr
+    event = "VeryLazy",
+    opts = {
+      replace = { prefix = "pr", reindent_linewise = true },
+      -- everything else off (keeps built-in gx = open URL, gr* = LSP)
+      evaluate = { prefix = "" },
+      exchange = { prefix = "" },
+      multiply = { prefix = "" },
+      sort = { prefix = "" },
     },
   },
   -- { "inkarkat/vim-ReplaceWithRegister", lazy = false },
   -- { "matze/vim-move", lazy = true },
-  {
-    "willothy/moveline.nvim",
-    build = "make",
-    config = function()
-      local moveline = require("moveline")
-      vim.keymap.set("n", "<M-S-K>", moveline.up)
-      vim.keymap.set("n", "<M-S-J>", moveline.down)
-      vim.keymap.set("v", "<M-S-K>", moveline.block_up)
-      vim.keymap.set("v", "<M-S-J>", moveline.block_down)
-    end,
-  },
   -- {
   --   "mg979/vim-visual-multi",
   --   lazy = false,
@@ -40,13 +30,15 @@ return {
   --   end,
   -- },
   {
-    "easymotion/vim-easymotion",
-    lazy = true,
-    keys = {
-      { "<leader>/", "<Plug>(easymotion-sn)", desc = "Find text" },
-      { "<leader>n", "<Plug>(easymotion-next)", desc = "Find next text" },
-      { "<leader>N", "<Plug>(easymotion-prev)", desc = "Find previous text" },
+    "folke/flash.nvim", -- replaces easymotion; only <leader>/ (s keys stay for splits)
+    opts = {
+      modes = { char = { enabled = false } }, -- keep normal f/t/F/T
     },
+    keys = function()
+      return {
+        { "<leader>/", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash jump" },
+      }
+    end,
   },
   {
     "chrisgrieser/nvim-spider",
@@ -64,9 +56,6 @@ return {
     },
   },
   -- Next target
-  {
-    "wellle/targets.vim",
-  },
   -- {
   --   "sustech-data/wildfire.nvim",
   --   event = "VeryLazy",
@@ -101,89 +90,6 @@ return {
   -- },
   {
     "mluders/comfy-line-numbers.nvim",
-    config = {
-      labels = {
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "31",
-        "32",
-        "33",
-        "34",
-        "35",
-        "41",
-        "42",
-        "43",
-        "44",
-        "45",
-        "51",
-        "52",
-        "53",
-        "54",
-        "55",
-        "111",
-        "112",
-        "113",
-        "114",
-        "115",
-        "121",
-        "122",
-        "123",
-        "124",
-        "125",
-        "131",
-        "132",
-        "133",
-        "134",
-        "135",
-        "141",
-        "142",
-        "143",
-        "144",
-        "145",
-        "151",
-        "152",
-        "153",
-        "154",
-        "155",
-        "211",
-        "212",
-        "213",
-        "214",
-        "215",
-        "221",
-        "222",
-        "223",
-        "224",
-        "225",
-        "231",
-        "232",
-        "233",
-        "234",
-        "235",
-        "241",
-        "242",
-        "243",
-        "244",
-        "245",
-        "251",
-        "252",
-        "253",
-        "254",
-        "255",
-      },
-    },
+    opts = {}, -- default labels: digits 1-5 only (1..5, 11..55, 111..255)
   },
 }
