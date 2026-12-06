@@ -40,7 +40,7 @@ return {
         -- Managed keys — written to the generated herdr-splits.conf so the
         -- Herdr-side scripts agree. Pass Neovim notation (e.g. <M-Left>).
         nav_keys = { left = "<C-h>", down = "<C-j>", up = "<C-k>", right = "<C-l>" },
-        resize_keys = { left = "<M-h>", down = "<M-j>", up = "<M-k>", right = "<M-l>" },
+        resize_keys = { left = "<C-M-h>", down = "<C-M-j>", up = "<C-M-k>", right = "<C-M-l>" },
         unzoom_on_nav = false, -- auto-unzoom when navigating away from a zoomed pane
         nav_at_edge = "wrap", -- 'wrap' | 'stop' — Herdr pane-boundary wrap (distinct from at_edge)
       })
@@ -75,28 +75,28 @@ return {
         desc = "Navigate right",
       },
       {
-        "<M-h>",
+        "<C-M-h>",
         function()
           require("herdr-splits").resize_left()
         end,
         desc = "Resize left",
       },
       {
-        "<M-j>",
+        "<C-M-j>",
         function()
           require("herdr-splits").resize_down()
         end,
         desc = "Resize down",
       },
       {
-        "<M-k>",
+        "<C-M-k>",
         function()
           require("herdr-splits").resize_up()
         end,
         desc = "Resize up",
       },
       {
-        "<M-l>",
+        "<C-M-l>",
         function()
           require("herdr-splits").resize_right()
         end,
