@@ -22,12 +22,13 @@ hl.monitor({
 hl.config({
 	input = {
 		kb_layout = "us,th",
-		kb_options = "grp:caps_toggle",
+		-- Do not let Caps Lock toggle the XKB caps state; Hyprland uses it for Fcitx5.
+		kb_options = "caps:none",
 		numlock_by_default = true,
 		repeat_delay = 200,
 		follow_mouse = 0,
 		touchpad = {
-			natural_scroll = false,
+			natural_scroll = true,
 		},
 	},
 	general = {
@@ -45,6 +46,12 @@ hl.config({
 			active_border = "rgba(ffffff99)",
 			inactive_border = "rgba(31313600)",
 		},
+
+		-- layout = "scrolling",
+	},
+	scrolling = {
+		fullscreen_on_one_column = true,
+		column_width = 0.5,
 	},
 	decoration = {
 		blur = {
@@ -54,4 +61,20 @@ hl.config({
 		active_opacity = 0.95,
 		inactive_opacity = 0.95,
 	},
+	xwayland = {
+		force_zero_scaling = true,
+	},
 })
+
+if hl.plugin.hyprglass then
+	hl.plugin.hyprglass.config({
+		enabled = true,
+		default_theme = "dark",
+		glass_opacity = 1.7,
+		blur_strength = 1,
+		refraction_strength = 5,
+		lens_distortion = 1,
+		brightness = 0.4,
+		tint_color = 0x0000000,
+	})
+end

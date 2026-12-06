@@ -24,25 +24,11 @@ hl.workspace_rule({
 
 hl.window_rule({
 	match = {
-		class = ".*",
-	},
-	no_blur = false,
-})
-
-hl.window_rule({
-	match = {
 		class = "steam_app_4025700",
 		title = "Heartopia",
 	},
-	float = true,
-	center = true,
+	fullscreen = true,
 	no_blur = true,
-})
-
-hl.window_rule({
-	match = {
-		initial_class = "messenger",
-		initial_title = "Messenger",
-	},
-	workspace = "special:special",
+	monitor = "DP-1",
+	opacity = "1.0 override 1.0 override",
 })
