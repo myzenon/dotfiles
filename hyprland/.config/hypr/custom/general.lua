@@ -70,11 +70,11 @@ if hl.plugin.hyprglass then
 	hl.plugin.hyprglass.config({
 		enabled = true,
 		default_theme = "dark",
-		glass_opacity = 1.7,
-		blur_strength = 1,
-		refraction_strength = 5,
-		lens_distortion = 1,
-		brightness = 0.4,
+		glass_opacity = 1,
+		blur_strength = 0.2,
+		refraction_strength = 20,
+		lens_distortion = 0.5,
+		brightness = 0.6,
 		tint_color = 0x0000000,
 	})
 end
