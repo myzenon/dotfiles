@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state_dir="/tmp/miracast-${UID}"
+mkdir -p "$state_dir"
+
+if pgrep -f '^/usr/bin/miracle-wifid -i wlo1$' >/dev/null; then
+    echo "Miracast Wi-Fi daemon is already running."
+else
+    sudo -v
+    sudo nmcli device disconnect wlo1 2>/dev/null || true
+    sudo nmcli device set wlo1 managed no
+    sudo bash -c "nohup /usr/bin/miracle-wifid -i wlo1 > '$state_dir/wifid.log' 2>&1 & echo \$! > '$state_dir/wifid.pid'"
+    sleep 1
+fi
+
+if pgrep -f '^/usr/bin/miracle-sinkctl -e /home/zenon/.local/bin/miracle-mpv run wlo1$' >/dev/null; then
+    echo "Miracast sink controller is already running."
+else
+    sudo bash -c "nohup /usr/bin/miracle-sinkctl -e /home/zenon/.local/bin/miracle-mpv run wlo1 > '$state_dir/sinkctl.log' 2>&1 & echo \$! > '$state_dir/sinkctl.pid'"
+fi
+
+echo "Miracast receiver started. Select this computer from Smart View."

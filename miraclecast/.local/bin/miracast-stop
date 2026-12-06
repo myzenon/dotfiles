@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state_dir="/tmp/miracast-${UID}"
+
+for pid_file in "$state_dir/sinkctl.pid" "$state_dir/wifid.pid"; do
+    if [[ -f "$pid_file" ]]; then
+        pid=$(<"$pid_file")
+        sudo kill "$pid" 2>/dev/null || true
+        rm -f "$pid_file"
+    fi
+done
+
+sudo pkill -f '^/usr/bin/miracle-sinkctl ' 2>/dev/null || true
+sudo pkill -f '^/usr/bin/miracle-wifid -i wlo1$' 2>/dev/null || true
+sudo pkill -f '^/usr/bin/miracle-gst ' 2>/dev/null || true
+sudo pkill -f '^/usr/bin/gst-launch-1.0 .*port=7236' 2>/dev/null || true
+sudo nmcli device set wlo1 managed yes 2>/dev/null || true
+
+echo "Miracast receiver stopped."

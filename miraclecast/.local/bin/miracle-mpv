@@ -1,0 +1,22 @@
+#!/bin/sh
+
+port=7236
+
+while getopts "p:a:s:d:r:" option; do
+    case "$option" in
+        p) port="$OPTARG" ;;
+    esac
+done
+
+exec sudo -u zenon env \
+    XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/1000}" \
+    WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}" \
+    mpv --no-terminal \
+        --force-window=yes \
+        --profile=low-latency \
+        --cache=no \
+        --untimed \
+        --hwdec=auto \
+        --framedrop=vo \
+        --no-audio \
+        "rtp://@:${port}"
