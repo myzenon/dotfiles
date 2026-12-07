@@ -76,10 +76,20 @@ key = "ctrl+alt+l"
 type = "plugin_action"
 command = "herdr-splits.resize-right"
 
+# tuicr review: herdr-tuicr-nvim (github.com/myzenon/herdr-tuicr-nvim)
+# old: command = "persiyanov.reviewr.toggle"
 [[keys.command]]
 key = "prefix+r"
 type = "plugin_action"
-command = "persiyanov.reviewr.toggle"
+command = "herdr-tuicr-nvim.open"
+description = "review with tuicr"
+
+# send tuicr comments to the agent (replaces herdr's default prefix+s = settings)
+[[keys.command]]
+key = "prefix+s"
+type = "plugin_action"
+command = "herdr-tuicr-nvim.send"
+description = "send tuicr comments to agent"
 
 [[keys.command]]
 key = "prefix+/"
