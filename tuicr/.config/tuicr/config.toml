@@ -1,0 +1,3 @@
+q_quits = true
+relative_line_numbers = true
+editor = "nvim"   # for e / :edit ($EDITOR is not set on this PC)
