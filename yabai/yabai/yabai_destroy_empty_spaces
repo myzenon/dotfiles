@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# A sticky window is listed on every space it appears on, so only count the one space each window reports.
+USED_SPACES=$(yabai -m query --windows | jq -c 'map(.space)')
+
+# Skips visible and fullscreen spaces, and keeps one space on a display that would otherwise have none.
+EMPTY_SPACES=$(yabai -m query --spaces | jq -r --argjson used "$USED_SPACES" '
+    map(select(."is-native-fullscreen" == false))
+    | group_by(.display)
+    | map(
+        map(select((.index | IN($used[]) | not) and ."is-visible" == false)) as $empty
+        | if ($empty | length) == length then $empty[1:] else $empty end
+    )
+    | add // []
+    | map(.index)
+    | sort
+    | reverse
+    | .[]
+')
+
+echo $EMPTY_SPACES
+
+# Highest index first, because destroying a space shifts the indexes after it.
+for SPACE_INDEX in $EMPTY_SPACES; do
+  yabai -m space $SPACE_INDEX --destroy
+done

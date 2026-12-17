@@ -116,6 +116,8 @@ alt - d : $HOME/yabai/yabai_focus_label_space Data
 alt - p : $HOME/yabai/yabai_focus_label_space Project
 alt - c : $HOME/yabai/yabai_focus_label_space Chat
 
+alt - 0 : $HOME/yabai/yabai_destroy_empty_spaces
+
 shift + alt - 1 : $HOME/yabai/yabai_move_window_label_space One
 shift + alt - 2 : $HOME/yabai/yabai_move_window_label_space Two
 shift + alt - 3 : $HOME/yabai/yabai_move_window_label_space Three
